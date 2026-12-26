@@ -1,0 +1,6 @@
+name: kb_lessons
+kind: standalone
+version: "0.2.9"
+description: Mirror background_review lessons (skill + memory writes) into the Knowledge Base as proposals
+author: Purple Girafa
+license: Apache-2.0

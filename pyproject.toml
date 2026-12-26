@@ -1,0 +1,43 @@
+[project]
+name = "hermes-plugin-kb-lessons"
+version = "0.2.9"
+description = "Mirror background_review lessons (skill + memory writes) into the KB as proposals"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+
+[project.urls]
+Homepage = "https://github.com/Purple-Girafa/hermes-knowledge-lessons"
+Repository = "https://github.com/Purple-Girafa/hermes-knowledge-lessons"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "mypy", "hypothesis"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# N999: the plugin directory is hyphenated by Hermes convention (installed as
+# kb_lessons), which ruff reads as an invalid package name.
+ignore = ["N999"]
+
+[tool.ruff.lint.per-file-ignores]
+# Fail-open log-and-drop is the plugin's contract: a hook must never block a
+# turn, so a broad Exception catch here is deliberate, not a bug.
+"mirror.py" = ["BLE001"]
+"redact.py" = ["BLE001"]
+
+[tool.mypy]
+python_version = "3.10"
+check_untyped_defs = true
+exclude = ["tests"]
+# The hyphenated plugin dir is not a valid package name; check each file as a
+# top-level module instead (the relative imports have a flat fallback for CI).
+explicit_package_bases = true
+# httpx is lazy-imported (real mode only) and the relative imports are resolved
+# by Hermes's plugin loader; both are runtime-only from mypy's view.
+ignore_missing_imports = true
